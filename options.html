@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Tone Rewriter Settings</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f4f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 360px;
+    }
+    h2 { margin-top: 0; font-size: 18px; color: #18181b; }
+    label { font-size: 12px; font-weight: 600; color: #3f3f46; display: block; margin-bottom: 6px; }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #d4d4d8;
+      border-radius: 6px;
+      box-sizing: border-box;
+      margin-bottom: 14px;
+      font-size: 13px;
+      background: #fff;
+    }
+    button {
+      width: 100%;
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    #status { margin-top: 10px; font-size: 13px; font-weight: 500; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Tone Rewriter Settings</h2>
+    
+    <label for="apiKey">Groq API Key</label>
+    <input type="password" id="apiKey" placeholder="Paste gsk_... key here" />
+
+    <label for="groqModel">Groq Model</label>
+    <select id="groqModel">
+      <option value="llama-3.1-8b-instant">Llama 3.1 8B (Ultra Fast)</option>
+      <option value="llama-3.3-70b-versatile">Llama 3.3 70B (High Quality)</option>
+      <option value="mixtral-8x7b-32768">Mixtral 8x7B (Balanced)</option>
+    </select>
+
+    <button id="save">Save Settings</button>
+    <div id="status"></div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Tone Rewriter Extension",
+  "version": "2.0",
+  "description": "AI-powered text rephrasing extension for WhatsApp, Email, and social platforms using Groq Cloud API.",
+  "permissions": ["activeTab", "storage"],
+  "options_page": "options.html",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://api.groq.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "commands": {
+  "rewrite-shortcut": {
+    "suggested_key": {
+      "default": "Alt+R",
+      "mac": "Option+R"
+    },
+    "description": "Trigger Tone Rewriter"
+  }
+}
+}
